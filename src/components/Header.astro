@@ -1,0 +1,29 @@
+---
+import { sitePath } from '../lib/paths';
+import { headerLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+
+const pathname = Astro.url.pathname;
+const currentPath = pathname.replace(/\/$/, '');
+---
+
+<header class="site-header">
+  <a class="wordmark" href={sitePath('/')}>
+    <span class="brand-mark" aria-hidden="true"></span>
+    {siteConfig.title}
+  </a>
+  <nav aria-label="Main navigation">
+    <ul role="list">
+      {headerLinks.map(({ text, href }) => {
+        const url = sitePath(href);
+        const exact = currentPath === url.replace(/\/$/, '');
+        const parent = href !== '/' && url.startsWith('/') && pathname.startsWith(url.replace(/\/?$/, '/'));
+        return (
+          <li>
+            <a href={url} aria-current={exact ? 'page' : parent ? 'location' : undefined}>{text}</a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

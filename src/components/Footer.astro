@@ -1,0 +1,22 @@
+---
+import { sitePath } from '../lib/paths';
+import { footerLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-row">
+    <p>© {year} {siteConfig.author || siteConfig.title}</p>
+    {footerLinks.length > 0 && (
+      <nav aria-label="Footer navigation">
+        <ul role="list">
+          {footerLinks.map(({ text, href }) => (
+            <li><a href={sitePath(href)}>{text} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</footer>

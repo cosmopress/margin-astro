@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/paths';
+import { formatPostDate, getPublishedPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, coverImage, coverImageAlt, coverImageCaption } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout {title} {description} type="article">
+  <article class="reading-page">
+    <header class="article-header">
+      <a class="text-link back-link" href={sitePath('/posts/')}><span aria-hidden="true">←</span> Archive</a>
+      <time datetime={pubDate.toISOString()}>{formatPostDate.format(pubDate)}</time>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    {coverImage && coverImageAlt && (
+      <figure class="cover">
+        {typeof coverImage === 'string'
+          ? <img src={sitePath(coverImage)} alt={coverImageAlt} />
+          : <Image src={coverImage} alt={coverImageAlt} layout="constrained" width={688} priority />
+        }
+        {coverImageCaption && <figcaption>{coverImageCaption}</figcaption>}
+      </figure>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

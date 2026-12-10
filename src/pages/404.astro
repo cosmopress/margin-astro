@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+
+const metadata = {
+  title: 'Page not found',
+  description: 'The page you’re looking for could not be found.',
+};
+---
+
+<BaseLayout {...metadata} noIndex>
+  <section class="page-intro" id="page-not-found">
+    <h1>Page not found.</h1>
+    <p>The address may have changed.</p>
+    <a class="text-link back-link" href={sitePath('/')}><span aria-hidden="true">←</span> Back to home</a>
+  </section>
+</BaseLayout>

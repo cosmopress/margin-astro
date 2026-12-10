@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate, postPath } from '../lib/posts';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length ? (
+  <ul class="post-list" role="list">
+    {posts.map(({ id, data }) => (
+      <li>
+        <a class="post-row" href={postPath(id)}>
+          <time datetime={data.pubDate.toISOString()}>{formatPostDate.format(data.pubDate)}</time>
+          <div>
+            <h3>{data.title}</h3>
+            <p>{data.description}</p>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty-message">No posts yet.</p>
+)}
