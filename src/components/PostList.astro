@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatPostDate, postPath } from '../lib/posts';
+import { siteConfig } from '../site.config';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
@@ -17,7 +18,7 @@ const { posts } = Astro.props;
           <time datetime={data.pubDate.toISOString()}>{formatPostDate.format(data.pubDate)}</time>
           <div>
             <h3>{data.title}</h3>
-            <p>{data.description}</p>
+            {siteConfig.blog.showSummaries && data.description && <p>{data.description}</p>}
           </div>
           <span class="row-arrow" aria-hidden="true">↗</span>
         </a>

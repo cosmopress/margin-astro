@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import books from '../data/books.json';
+---
+
+<BaseLayout title="Bookshelf" description="Books I keep close and the things I remember about them.">
+  <section class="reading-page" id="bookshelf">
+    <header class="article-header">
+      <h1>Bookshelf.</h1>
+      <p>A few books I keep within arm’s reach, and why they’re still here.</p>
+    </header>
+    <ul class="book-list" role="list">
+      {books.map(book => (
+        <li>
+          <h2>{book.title}</h2>
+          <p class="byline">{book.author}</p>
+          <p>{book.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

@@ -3,6 +3,8 @@ title: The usefulness of a slow walk
 description: What turns up when you leave the headphones at home.
 pubDate: 2026-12-08
 draft: false
+format: Field note
+tags: [Walking, Attention]
 coverImage: ./images/slow-walk.webp
 coverImageAlt: A brass bell hangs from a plum branch over a wet cobblestone lane.
 coverImageCaption: The lane behind the houses, on an overcast morning.

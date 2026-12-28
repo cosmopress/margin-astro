@@ -19,6 +19,10 @@
   color-scheme: dark;
 }
 
+:root[data-accent='clay'] { --accent: light-dark(#92432e, #f2ae94); }
+:root[data-accent='indigo'] { --accent: light-dark(#414d8b, #b7c2ff); }
+:root[data-accent='ink'] { --accent: var(--ink); }
+
 *,
 *::before,
 *::after {
@@ -197,6 +201,7 @@ main:focus {
 }
 
 .home-intro em {
+  display: block;
   color: var(--accent);
 }
 
@@ -328,8 +333,12 @@ time {
   margin-block-end: 2.25rem;
 }
 
-.article-header time {
-  display: block;
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  color: var(--muted);
+  font: 0.785rem / 1.4 var(--mono);
   margin-block-end: 0.8rem;
 }
 
@@ -451,6 +460,54 @@ time {
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);
+}
+
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-list li + li,
+.currently,
+.post-tags {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.book-list h2,
+.currently h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.book-list li > p:last-child {
+  font: 1.15rem / 1.65 var(--serif);
+}
+
+.byline,
+.article-header .byline,
+.currently dt,
+.post-tags {
+  color: var(--accent);
+  font: 0.9rem / 1.6 var(--sans);
+}
+
+.book-list .byline {
+  margin-block: 0.4rem 0.8rem;
+}
+
+.currently dl > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 1fr) 4fr;
+  gap: 1rem;
+  padding-block: 0.7rem;
+}
+
+.currently dd {
+  margin: 0;
 }
 
 @media (max-width: 44rem) {

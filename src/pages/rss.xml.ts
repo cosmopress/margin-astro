@@ -12,6 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
     items: posts.map(({ id, data }) => ({
       title: data.title,
       description: data.description,
+      categories: data.tags,
       pubDate: data.pubDate,
       link: postPath(id),
     })),

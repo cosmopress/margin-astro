@@ -4,24 +4,31 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sitePath } from '../../lib/paths';
 import { formatPostDate, getPublishedPosts } from '../../lib/posts';
+import { siteConfig } from '../../site.config';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, coverImage, coverImageAlt, coverImageCaption } = post.data;
+const { title, description, pubDate, format, tags, coverImage, coverImageAlt, coverImageCaption } = post.data;
 const { Content } = await render(post);
+const minutes = Math.max(1, Math.ceil((post.body ?? '').trim().split(/\s+/).length / 220));
 ---
 
-<BaseLayout {title} {description} type="article">
+<BaseLayout {title} {description} type="article"
+  image={typeof coverImage === 'string' ? sitePath(coverImage) : coverImage?.src} imageAlt={coverImageAlt}>
   <article class="reading-page">
     <header class="article-header">
-      <a class="text-link back-link" href={sitePath('/posts/')}><span aria-hidden="true">←</span> Archive</a>
-      <time datetime={pubDate.toISOString()}>{formatPostDate.format(pubDate)}</time>
+      <a class="text-link back-link" href={sitePath('/posts/')}>← Archive</a>
+      <div class="post-meta">
+        {format && <span>{format}</span>}
+        <time datetime={pubDate.toISOString()}>{formatPostDate.format(pubDate)}</time>
+        {siteConfig.blog.showReadingTime && <span>{minutes} min read</span>}
+      </div>
       <h1>{title}</h1>
-      <p>{description}</p>
+      {description && <p>{description}</p>}
     </header>
     {coverImage && coverImageAlt && (
       <figure class="cover">
@@ -35,5 +42,6 @@ const { Content } = await render(post);
     <div class="prose">
       <Content />
     </div>
+    {siteConfig.blog.showTags && tags.length > 0 && <p class="post-tags">{tags.join(' · ')}</p>}
   </article>
 </BaseLayout>

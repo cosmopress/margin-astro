@@ -3,6 +3,8 @@ title: Keeping a record of small things
 description: A few lines at the end of the day can bring a whole week back.
 pubDate: 2026-10-30
 draft: false
+format: Notebook
+tags: [Writing, Habits]
 ---
 
 I found a calendar from the year I moved into this apartment. Saturday had a single entry: *buy two lemons*. I remember buying them now. The shop was still open late, the good coat was at the cleaners, and I was making dinner for someone who had never been over before.

@@ -6,8 +6,12 @@ export const siteConfig = {
   lang: 'en',
   appearance: {
     theme: 'auto',
+    accent: 'sage',
   },
   blog: {
     postsPerPage: 3,
+    showSummaries: true,
+    showReadingTime: true,
+    showTags: true,
   },
 };

@@ -3,15 +3,11 @@ import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../lib/posts';
 
-const metadata = {
-  title: 'Archive',
-  description: 'Browse every post, newest first.',
-};
 const posts = await getPublishedPosts();
 const years = Map.groupBy(posts, ({ data }) => data.pubDate.getUTCFullYear());
 ---
 
-<BaseLayout {...metadata}>
+<BaseLayout title="Archive" description="Browse every post, newest first.">
   <header class="page-intro" id="archive">
     <h1>Archive.</h1>
     <p>Every post, newest first.</p>

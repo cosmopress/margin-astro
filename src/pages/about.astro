@@ -1,23 +1,33 @@
 ---
+import { Image } from 'astro:assets';
+import notebook from '../assets/notebook.webp';
+import Currently from '../components/Currently.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../site.config';
 
-const metadata = {
-  title: 'About',
-  description: 'A little about this journal and the things that find their way into it.',
-};
+const interests = [
+  { label: 'Making', text: 'A narrow pine shelf for the paperbacks stacked beside the bed.' },
+  { label: 'Learning', text: 'How to sharpen a pair of scissors without making matters worse.' },
+  { label: 'Noticing', text: 'Which houses on my street still have their original brass numbers.' },
+];
 ---
 
-<BaseLayout {...metadata}>
+<BaseLayout title="About" description="A little about this journal and the things that find their way into it.">
   <article class="reading-page" id="about">
     <header class="article-header">
       <h1>About this journal.</h1>
       <p>A place for the things I’d like to remember.</p>
+      {siteConfig.author && <p class="byline">Written by {siteConfig.author}</p>}
     </header>
-    <div class="prose">
-      <p>I started keeping this journal because a lot of my favorite ideas begin as little things: a line in a book, a conversation on a walk, a project left half-finished on the kitchen table.</p>
+    <figure class="cover">
+      <Image src={notebook} alt="A pencil and an open notebook on a sunlit kitchen table." width={688} layout="constrained" priority />
+      <figcaption>The kitchen table, between breakfast and the first page.</figcaption>
+    </figure>
+    <section class="prose" id="beginnings">
+      <h2>How it started</h2>
+      <p>Most of my favorite ideas begin with small things. A line in a book, a conversation on a walk, a project left half-finished on the kitchen table.</p>
       <p>Writing them down gives them somewhere to go. Sometimes they turn into essays. Sometimes one good paragraph is enough.</p>
-      <h2>What you’ll find here</h2>
-      <p>Notes on reading, making things by hand, and the habits that make room for both. New posts show up whenever there’s something worth sharing.</p>
-    </div>
+    </section>
+    <Currently id="currently" title="Lately" items={interests} />
   </article>
 </BaseLayout>

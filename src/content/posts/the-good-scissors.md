@@ -3,6 +3,8 @@ title: The good scissors
 description: Some tools earn a place on the table by being easy to reach.
 pubDate: 2025-12-14
 draft: false
+format: Essay
+tags: [Making, Tools]
 ---
 
 There are two pairs of scissors in the kitchen. One lives in the drawer with the spare batteries. The other sits in a little dish on the table, where I can reach it without getting up. That second pair gets called the good scissors even though the two look practically identical.
